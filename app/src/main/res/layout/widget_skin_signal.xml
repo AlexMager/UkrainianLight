@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_skin_signal_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Компактная полоса для 4x1: статус | дельта | очередь | sync age -->
+    <LinearLayout
+        android:id="@+id/widget_signal_row_4x1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/widget_signal_4x1_badge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/widget_signal_pill_on"
+            android:paddingLeft="8dp"
+            android:paddingTop="4dp"
+            android:paddingRight="8dp"
+            android:paddingBottom="4dp"
+            android:text="ON"
+            android:textColor="#FF3FB950"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:typeface="monospace" />
+
+        <TextView
+            android:id="@+id/widget_signal_4x1_delta"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:text="-02:14"
+            android:textColor="#FFE6EDF3"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:typeface="monospace" />
+
+        <TextView
+            android:id="@+id/widget_signal_4x1_meta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Ч.1.1 • 5м"
+            android:textColor="#FF9BA6B2"
+            android:textSize="12sp"
+            android:typeface="monospace" />
+
+        <ImageView
+            android:id="@+id/widget_signal_4x1_refresh"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="Обновить график"
+            android:padding="13dp"
+            android:src="@drawable/ic_widget_refresh"
+            android:tint="#FF58A6FF" />
+    </LinearLayout>
+
+    <!-- Инструментальный блок для 2x2, 3x3 и 4x2 -->
+    <LinearLayout
+        android:id="@+id/widget_signal_main_col"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/widget_signal_status_pill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/widget_signal_pill_on"
+                android:paddingLeft="8dp"
+                android:paddingTop="3dp"
+                android:paddingRight="8dp"
+                android:paddingBottom="3dp"
+                android:text="СВЕТ ЕСТЬ"
+                android:textColor="#FF3FB950"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+
+            <ImageView
+                android:id="@+id/widget_refresh_btn"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:contentDescription="Обновить график"
+                android:padding="8dp"
+                android:src="@drawable/ic_widget_refresh"
+                android:tint="#FF58A6FF" />
+
+            <TextView
+                android:id="@+id/widget_signal_queue_chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="4dp"
+                android:layout_toStartOf="@id/widget_refresh_btn"
+                android:background="@drawable/widget_signal_chip_bg"
+                android:paddingLeft="7dp"
+                android:paddingTop="3dp"
+                android:paddingRight="7dp"
+                android:paddingBottom="3dp"
+                android:text="Ч. 1.1"
+                android:textColor="#FF58A6FF"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="Дом • Днепр"
+                android:textColor="#FF9BA6B2"
+                android:textSize="11sp" />
+
+            <TextView
+                android:id="@+id/widget_signal_delta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="-02:14"
+                android:textColor="#FFE6EDF3"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                android:typeface="monospace" />
+
+            <TextView
+                android:id="@+id/widget_signal_next_label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="откл. в 19:30"
+                android:textColor="#FF9BA6B2"
+                android:textSize="12sp"
+                android:typeface="monospace" />
+        </LinearLayout>
+
+        <!-- 24-часовой линейный таймлайн (показывается в 4x2 и 3x3) -->
+        <ImageView
+            android:id="@+id/widget_signal_timeline_img"
+            android:layout_width="match_parent"
+            android:layout_height="18dp"
+            android:layout_marginTop="4dp"
+            android:importantForAccessibility="no"
+            android:scaleType="fitXY" />
+
+        <TextView
+            android:id="@+id/widget_signal_footer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="ЦЭК • HTML L2 • обн. 17:07"
+            android:textColor="#FF9BA6B2"
+            android:textSize="10sp"
+            android:typeface="monospace" />
+    </LinearLayout>
+
+</LinearLayout>

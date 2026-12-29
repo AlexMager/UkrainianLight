@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <!-- Fallback M3 colors for Dynamic M3 widget on API 26–30 -->
+    <color name="widget_dynamic_surface">#FF1D2026</color>
+    <color name="widget_dynamic_surface_high">#FF282A31</color>
+    <color name="widget_dynamic_outline">#FF44474F</color>
+    <color name="widget_dynamic_text_primary">#FFE2E2E9</color>
+    <color name="widget_dynamic_text_secondary">#FFC4C6D0</color>
+    <color name="widget_dynamic_accent">#FFA8C7FA</color>
+    <color name="widget_dynamic_on_container">#FF163729</color>
+    <color name="widget_dynamic_on_fg">#FF8CE6B6</color>
+    <color name="widget_dynamic_off_container">#FF3F2329</color>
+    <color name="widget_dynamic_off_fg">#FFFFB3BA</color>
+</resources>

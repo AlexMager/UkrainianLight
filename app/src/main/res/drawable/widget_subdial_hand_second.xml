@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Тень секундной стрелки -->
+    <path
+        android:pathData="M101.0,121.2 L101.0,22.4"
+        android:strokeWidth="2.5"
+        android:strokeColor="#88000000"
+        android:strokeLineCap="round" />
+
+    <!-- Золотая ламповая секундная стрелка с противовесом -->
+    <path
+        android:pathData="M100.0,119.8 L100.0,21.0"
+        android:strokeWidth="2.5"
+        android:strokeColor="#FFFFCA3A"
+        android:strokeLineCap="round" />
+
+    <!-- Центральная бронзово-золотая втулка поверх обеих стрелок -->
+    <path
+        android:fillColor="#FF231B12"
+        android:pathData="M100,100 m-9.5,0 a9.5,9.5 0 1,0 19,0 a9.5,9.5 0 1,0 -19,0" />
+    <path
+        android:fillColor="#FFFFCB3D"
+        android:pathData="M100,100 m-7.6,0 a7.6,7.6 0 1,0 15.2,0 a7.6,7.6 0 1,0 -15.2,0" />
+    <path
+        android:fillColor="#FFFFF7C2"
+        android:pathData="M100,100 m-2.9,0 a2.9,2.9 0 1,0 5.8,0 a2.9,2.9 0 1,0 -5.8,0" />
+
+</vector>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material You (Android 12+) Dynamic Wallpaper Colors for widget -->
+    <color name="widget_dynamic_surface">@android:color/system_neutral1_800</color>
+    <color name="widget_dynamic_surface_high">@android:color/system_neutral2_700</color>
+    <color name="widget_dynamic_outline">@android:color/system_neutral2_500</color>
+    <color name="widget_dynamic_text_primary">@android:color/system_neutral1_50</color>
+    <color name="widget_dynamic_text_secondary">@android:color/system_neutral2_200</color>
+    <color name="widget_dynamic_accent">@android:color/system_accent1_200</color>
+    <color name="widget_dynamic_on_container">@android:color/system_accent1_700</color>
+    <color name="widget_dynamic_on_fg">@android:color/system_accent1_100</color>
+    <color name="widget_dynamic_off_container">@android:color/system_accent3_700</color>
+    <color name="widget_dynamic_off_fg">@android:color/system_accent3_100</color>
+</resources>

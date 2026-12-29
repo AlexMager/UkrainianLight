@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">LightDnipro</string>
+    <string name="widget_description">Аналоговый циферблат графика отключений света с ламповой подсветкой</string>
+</resources>

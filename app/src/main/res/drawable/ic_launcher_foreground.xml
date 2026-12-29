@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Бронзовый обод циферблата (внутри safe-zone adaptive icon: радиус 32) -->
+    <path android:pathData="M54,22A32,32 0 1,1 53.99,22Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:endX="84"
+                android:endY="84"
+                android:startX="24"
+                android:startY="24"
+                android:type="linear">
+                <item
+                    android:color="#FF7A6040"
+                    android:offset="0.0" />
+                <item
+                    android:color="#FF433524"
+                    android:offset="0.55" />
+                <item
+                    android:color="#FF221A12"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Внутреннее поле циферблата (радиус 29.5) -->
+    <path android:pathData="M54,24.5A29.5,29.5 0 1,1 53.99,24.5Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="54"
+                android:gradientRadius="30"
+                android:type="radial">
+                <item
+                    android:color="#FF1D1813"
+                    android:offset="0.2" />
+                <item
+                    android:color="#FF100D0B"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Тёмные сектора отключения (с 02:00 до 06:00: углы -30°..+90°, R_out=24, R_in=7.5) -->
+    <path
+        android:fillColor="#FF171411"
+        android:pathData="M74.78,42 A24,24 0 0,1 54,78 L54,61.5 A7.5,7.5 0 0,0 60.5,50.25 Z" />
+
+    <!-- Освещённые тёплые жёлтые ламповые сектора-лучи (с 06:00 через 12:00 до 02:00: углы 90°..330°, R_out=24, R_in=7.5) -->
+    <path android:pathData="M54,78 A24,24 0 1,1 74.78,42 L60.5,50.25 A7.5,7.5 0 1,0 54,61.5 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:centerX="54"
+                android:centerY="54"
+                android:gradientRadius="24.5"
+                android:type="radial">
+                <item
+                    android:color="#FFFFF7C2"
+                    android:offset="0.22" />
+                <item
+                    android:color="#FFFFCA3A"
+                    android:offset="0.58" />
+                <item
+                    android:color="#FFE58E09"
+                    android:offset="0.90" />
+                <item
+                    android:color="#FFB86704"
+                    android:offset="1.0" />
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- Радиальные разделители часовых секторов (12 секторов по 30°) -->
+    <!-- 12 и 6 часов -->
+    <path
+        android:pathData="M54,30L54,46.5 M54,61.5L54,78"
+        android:strokeWidth="1.0"
+        android:strokeColor="#AA100D0B" />
+    <!-- 3 и 9 часов -->
+    <path
+        android:pathData="M61.5,54L78,54 M30,54L46.5,54"
+        android:strokeWidth="1.0"
+        android:strokeColor="#AA100D0B" />
+    <!-- 1 и 7 часов -->
+    <path
+        android:pathData="M57.75,47.5L66,33.22 M50.25,60.5L42,74.78"
+        android:strokeWidth="0.85"
+        android:strokeColor="#99100D0B" />
+    <!-- 2 и 8 часов -->
+    <path
+        android:pathData="M60.5,50.25L74.78,42 M47.5,57.75L33.22,66"
+        android:strokeWidth="0.85"
+        android:strokeColor="#99100D0B" />
+    <!-- 4 и 10 часов -->
+    <path
+        android:pathData="M60.5,57.75L74.78,66 M47.5,50.25L33.22,42"
+        android:strokeWidth="0.85"
+        android:strokeColor="#99100D0B" />
+    <!-- 5 и 11 часов -->
+    <path
+        android:pathData="M57.75,60.5L66,74.78 M50.25,47.5L42,33.22"
+        android:strokeWidth="0.85"
+        android:strokeColor="#99100D0B" />
+
+    <!-- Тонкое кольцо вокруг сектора лучей -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,30A24,24 0 1,1 53.99,30Z"
+        android:strokeWidth="0.7"
+        android:strokeColor="#779B7D52" />
+
+    <!-- Часовые метки по ободу циферблата (12, 3, 6, 9 — яркие золотистые штрихи; остальные — точки) -->
+    <!-- 12 часов -->
+    <path
+        android:pathData="M54,25.5L54,28.6"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFF3C4" />
+    <!-- 3 часа -->
+    <path
+        android:pathData="M79.4,54L82.5,54"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFD2C4AE" />
+    <!-- 6 часов -->
+    <path
+        android:pathData="M54,79.4L54,82.5"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFF3C4" />
+    <!-- 9 часов -->
+    <path
+        android:pathData="M25.5,54L28.6,54"
+        android:strokeWidth="2.0"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFF3C4" />
+
+    <!-- Промежуточные часовые деления (1, 2, 4, 5, 7, 8, 10, 11) -->
+    <path
+        android:pathData="M67.2,31.1L68.2,29.4 M76.9,40.8L78.6,39.8 M76.9,67.2L78.6,68.2 M67.2,76.9L68.2,78.6 M40.8,76.9L39.8,78.6 M31.1,67.2L29.4,68.2 M31.1,40.8L29.4,39.8 M40.8,31.1L39.8,29.4"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFD9C8AC" />
+
+    <!-- Стрелки часов (классическая позиция ~10:10, начинаются от центрального хаба, не перекрывая молнию) -->
+    <!-- Часовая стрелка (~10 часов) -->
+    <path
+        android:fillColor="#FFFDF6E4"
+        android:pathData="M47.3,50.1L39.2,45.4"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFDF6E4" />
+    <path
+        android:pathData="M47.3,50.1L39.2,45.4"
+        android:strokeWidth="3.3"
+        android:strokeLineCap="round"
+        android:strokeColor="#55000000" />
+    <path
+        android:pathData="M47.3,50.1L39.2,45.4"
+        android:strokeWidth="2.3"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFDF6E4" />
+
+    <!-- Минутная стрелка (~2 часа / 10 минут) -->
+    <path
+        android:pathData="M60.7,50.1L72.8,43.1"
+        android:strokeWidth="2.8"
+        android:strokeLineCap="round"
+        android:strokeColor="#55000000" />
+    <path
+        android:pathData="M60.7,50.1L72.8,43.1"
+        android:strokeWidth="1.9"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFCA3A" />
+
+    <!-- Центральный медальон с иконкой молнии -->
+    <path
+        android:fillColor="#FF241B0F"
+        android:pathData="M54,46.3A7.7,7.7 0 1,1 53.99,46.3Z"
+        android:strokeWidth="1.2"
+        android:strokeColor="#FFFFCA3A" />
+
+    <!-- Иконка молнии строго в центре циферблата -->
+    <path
+        android:fillColor="#FFFFF7C2"
+        android:pathData="M54.8,48.6 L50.8,54.4 L53.8,54.4 L53.0,59.4 L57.3,53.4 L54.3,53.4 Z" />
+</vector>

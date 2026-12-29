@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_bg"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingLeft="10dp"
+    android:paddingTop="8dp"
+    android:paddingRight="10dp"
+    android:paddingBottom="8dp">
+
+    <!-- Верхняя шапка строго над циферблатом (симметричное центрирование названия + кнопка обновления) -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="1"
+            android:paddingLeft="26dp"
+            android:paddingRight="26dp"
+            android:text="Дом"
+            android:textColor="#FFF6EFE2"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/widget_refresh_btn"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerVertical="true"
+            android:contentDescription="Обновить график"
+            android:padding="3dp"
+            android:src="@drawable/ic_widget_refresh" />
+    </RelativeLayout>
+
+    <!-- Подзаголовок профиля (Город • Поставщик • Очередь), как на главном экране -->
+    <TextView
+        android:id="@+id/widget_subtitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingBottom="4dp"
+        android:text="Днепр • ЦЭК • Черга 1.1"
+        android:textColor="#FFB5A895"
+        android:textSize="11sp" />
+
+    <!--
+        Квадратный контейнер 24-часового лампового циферблата D × D (D = min(W, H)):
+        - widget_square_sizer фиксирует строгий квадрат 1:1 при любом изменении размера виджета;
+        - widget_clock_image отображает 24-часовую шкалу света/отключений и шкалу малого циферблата на 60 делений;
+        - widget_subdial_analog_clock работает прямо внутри процесса лаунчера и плавно вращает
+          минутную и секундную стрелки каждую секунду (1 Гц) без задержек и заморозки фоновых процессов.
+    -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        tools:ignore="NestedWeights,UselessLeaf,UselessParent">
+
+        <FrameLayout
+            android:id="@+id/widget_dial_square"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:id="@+id/widget_square_sizer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/widget_square_sizer" />
+
+            <ImageView
+                android:id="@+id/widget_clock_image"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/widget_description"
+                android:scaleType="fitXY"
+                android:src="@drawable/ic_launcher_foreground" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:weightSum="10000">
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="5992" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="2275"
+                    android:orientation="horizontal"
+                    android:weightSum="10000">
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="3862" />
+
+                    <AnalogClock
+                        android:id="@+id/widget_subdial_analog_clock"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="2276"
+                        android:dial="@drawable/widget_subdial_transparent"
+                        android:hand_hour="@drawable/widget_subdial_transparent"
+                        android:hand_minute="@drawable/widget_subdial_hand_minute"
+                        android:hand_second="@drawable/widget_subdial_hand_second"
+                        tools:ignore="Deprecated"
+                        tools:targetApi="s" />
+
+                    <FrameLayout
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="3862" />
+                </LinearLayout>
+
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1733" />
+            </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- Нижняя капсула текущего статуса питания и ближайшего переключения -->
+    <TextView
+        android:id="@+id/widget_status_badge"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/widget_status_pill_on"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingLeft="10dp"
+        android:paddingTop="4dp"
+        android:paddingRight="10dp"
+        android:paddingBottom="4dp"
+        android:text="⚡ Сейчас свет есть"
+        android:textColor="#FFFFF3C4"
+        android:textSize="11sp"
+        android:textStyle="bold" />
+
+</LinearLayout>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Обод циферблата -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,23A31,31 0 1,1 53.99,23Z"
+        android:strokeWidth="2.8"
+        android:strokeColor="#FFFFFFFF" />
+
+    <!-- Освещённый сектор-дуга (с 06:00 через 12:00 до 02:00) -->
+    <path
+        android:fillColor="#66FFFFFF"
+        android:pathData="M54,77 A23,23 0 1,1 73.92,42.5 L60.93,50.0 A8,8 0 1,0 54,62 Z" />
+
+    <!-- Деления 12, 3, 6, 9 -->
+    <path
+        android:pathData="M54,26L54,29.5 M78.5,54L82,54 M54,78.5L54,82 M26,54L29.5,54"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFFFFF" />
+
+    <!-- Стрелки -->
+    <path
+        android:pathData="M47.3,50.1L39.2,45.4 M60.7,50.1L72.8,43.1"
+        android:strokeWidth="2.4"
+        android:strokeLineCap="round"
+        android:strokeColor="#FFFFFFFF" />
+
+    <!-- Центральное кольцо и молния -->
+    <path
+        android:fillColor="#00000000"
+        android:pathData="M54,46.3A7.7,7.7 0 1,1 53.99,46.3Z"
+        android:strokeWidth="1.6"
+        android:strokeColor="#FFFFFFFF" />
+
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M54.8,48.6 L50.8,54.4 L53.8,54.4 L53.0,59.4 L57.3,53.4 L54.3,53.4 Z" />
+</vector>

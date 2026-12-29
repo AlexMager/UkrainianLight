@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_skin_senior_bg"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Горизонтальная строка для узкого виджета 4x1 -->
+    <LinearLayout
+        android:id="@+id/widget_senior_row_4x1"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/widget_senior_4x1_status"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="СВЕТ ЕСТЬ • до 19:30"
+            android:textColor="#FF0F5132"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/widget_senior_4x1_refresh"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:background="@drawable/widget_senior_btn_bg"
+            android:contentDescription="Обновить график"
+            android:padding="13dp"
+            android:src="@drawable/ic_widget_refresh"
+            android:tint="#FFFFFDF8" />
+    </LinearLayout>
+
+    <!-- Основной вертикальный макет для 2x2, 3x3 и 4x2 -->
+    <LinearLayout
+        android:id="@+id/widget_senior_main_col"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:text="Дом • Черга 1.1"
+            android:textColor="#FF3D3C38"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/widget_senior_status_box"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/widget_senior_status_on"
+            android:gravity="center_vertical"
+            android:orientation="vertical"
+            android:paddingLeft="12dp"
+            android:paddingTop="8dp"
+            android:paddingRight="12dp"
+            android:paddingBottom="8dp">
+
+            <TextView
+                android:id="@+id/widget_senior_status_headline"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:text="СВЕТ ЕСТЬ"
+                android:textColor="#FF0F5132"
+                android:textSize="21sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_senior_next_time"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Отключат в 19:30"
+                android:textColor="#FF141413"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_senior_intervals"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:text="Окна: 09:00–16:00 • 19:30–24:00"
+                android:textColor="#FF3D3C38"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+        </LinearLayout>
+
+        <!-- Крупная кнопка «Обновить» (>= 52dp) для корзины 3x3 -->
+        <TextView
+            android:id="@+id/widget_refresh_btn"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/widget_senior_btn_bg"
+            android:gravity="center"
+            android:text="ОБНОВИТЬ"
+            android:textColor="#FFFFFDF8"
+            android:textSize="16sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+
+</LinearLayout>

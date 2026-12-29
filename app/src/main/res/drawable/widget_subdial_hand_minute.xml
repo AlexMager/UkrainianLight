@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+
+    <!-- Мягкая тень минутной стрелки -->
+    <path
+        android:fillColor="#88000000"
+        android:pathData="M97.0,114.6 L99.8,30.2 L101.2,28.0 L102.6,30.2 L105.4,114.6 Z" />
+
+    <!-- Тёпло-кремовая минутная стрелка на 60-делений циферблате -->
+    <path
+        android:fillColor="#FFFDF6E4"
+        android:pathData="M95.8,112.6 L98.6,28.2 L100.0,26.0 L101.4,28.2 L104.2,112.6 Z"
+        android:strokeWidth="1.5"
+        android:strokeColor="#FF1C150D"
+        android:strokeLineJoin="round" />
+
+    <!-- Базовая центральная втулка (на Android 12+ перекрывается центральной втулкой секундной стрелки) -->
+    <path
+        android:fillColor="#FF231B12"
+        android:pathData="M100,100 m-8.5,0 a8.5,8.5 0 1,0 17,0 a8.5,8.5 0 1,0 -17,0" />
+    <path
+        android:fillColor="#FFFFCB3D"
+        android:pathData="M100,100 m-6.8,0 a6.8,6.8 0 1,0 13.6,0 a6.8,6.8 0 1,0 -13.6,0" />
+    <path
+        android:fillColor="#FFFFF7C2"
+        android:pathData="M100,100 m-2.6,0 a2.6,2.6 0 1,0 5.2,0 a2.6,2.6 0 1,0 -5.2,0" />
+
+</vector>
