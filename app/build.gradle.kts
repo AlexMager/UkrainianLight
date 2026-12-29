@@ -5,13 +5,13 @@ plugins {
 }
 
 android {
-    namespace = "com.example.lightdnepro"
+    namespace = "com.example.ukrainianlight"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.example.lightdnepro"
+        applicationId = "com.example.ukrainianlight"
         minSdk = 26
         targetSdk = 37
         versionCode = 1
@@ -81,7 +81,7 @@ abstract class MirrorApkTask : DefaultTask() {
 val mirrorDebugApk = tasks.register<MirrorApkTask>("mirrorDebugApk") {
     dependsOn("packageDebug")
     sourceApk.set(layout.buildDirectory.file("outputs/apk/debug/app-debug.apk"))
-    targetApk.set(layout.projectDirectory.file("../LightDnipro-v1.0.apk"))
+    targetApk.set(layout.projectDirectory.file("../UkrainianLight-v1.0.apk"))
 }
 
 tasks.matching { it.name == "assembleDebug" }.configureEach {
